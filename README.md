@@ -111,7 +111,7 @@ a month to `~/.local/state/fuckxunlei/`. City-level accuracy is approximate.
 
 4. Run it for real (`./fuckxunlei.py`), or install the systemd user service
    (edit the path in `fuckxunlei.service` if the repo is not at
-   `~/git/FuckXunlei`):
+   `~/FuckXunlei`):
 
    ```sh
    cp fuckxunlei.service ~/.config/systemd/user/
