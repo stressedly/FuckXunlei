@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local config (may contain qBittorrent credentials)
+config.toml
+
+# Runtime state / GeoIP databases if kept in-tree
+bans.json
+*.mmdb
+*.csv.gz
+
+# Editors / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
