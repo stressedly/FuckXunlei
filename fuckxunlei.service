@@ -1,0 +1,11 @@
+[Unit]
+Description=FuckXunlei - ban leech-only peers from qBittorrent
+After=network-online.target
+
+[Service]
+ExecStart=%h/FuckXunlei/fuckxunlei.py
+Restart=on-failure
+RestartSec=30
+
+[Install]
+WantedBy=default.target
