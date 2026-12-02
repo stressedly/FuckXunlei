@@ -1,0 +1,73 @@
+# Copy to ~/.config/fuckxunlei/config.toml. Every option is optional; the
+# values shown are the defaults.
+
+[qbittorrent]
+url = "http://127.0.0.1:8080"
+username = "admin"
+password = ""            # or set QBT_PASSWORD in the environment
+                         # (not needed if "Bypass authentication for clients on localhost" is on)
+
+[blocker]
+interval = 5             # seconds between scans
+ban_hours = 24           # bans lift after this long; 0 = permanent
+dry_run = false          # log what would be banned without banning
+ignore_lan = true        # never ban private / loopback addresses
+ignore_ips = []          # extra IPs or CIDRs to never ban, e.g. ["203.0.113.0/24"]
+show_refused = true      # log each address qBittorrent turns away (blocklist hits, banned peers retrying)
+# state_file = "~/.local/state/fuckxunlei/bans.json"
+
+[rules]
+# Add your own signatures on top of the built-in lists.
+# Patterns are case-insensitive regexes matched against the client name.
+extra_client_patterns = []       # e.g. ["aria2"]
+extra_peer_id_prefixes = []      # e.g. ["-A2"]
+# To replace the built-in lists entirely, set client_patterns / peer_id_prefixes.
+block_ips = []                   # always ban peers in these IPs / CIDRs, e.g. ["198.51.100.0/24"]
+block_countries = []             # always ban peers from these countries, e.g. ["cn"]
+
+[subnet]
+# Download farms and PCDN nodes connect in packs from one address block. When
+# more than max_peers leechers on a torrent share a subnet, all of them are banned.
+enabled = true
+max_peers = 4
+ipv4_prefix = 24
+ipv6_prefix = 64
+
+[blocklist]
+# PeerGuardian-style IP blocklist: anti-P2P and monitoring organisations are
+# refused by qBittorrent before they can connect. The lists are downloaded,
+# merged and loaded into qBittorrent's own IP filter (Preferences -> Connection
+# -> IP Filtering), replacing any filter file set there.
+enabled = false
+# Default is Bluetack "level1", the classic PeerGuardian P2P list. For the
+# much broader (and more over-blocking) combined set, use
+# "https://github.com/Naunter/BT_BlockLists/raw/master/bt_blocklists.gz".
+urls = ["https://list.iblocklist.com/?list=ydxerpxkpcfqjaybcssw&fileformat=p2p&archiveformat=gz"]
+update_hours = 24
+
+[geoip]
+# Show "[City, Country]" next to every banned or refused address. Lookups are
+# offline, in the free DB-IP City Lite database (about 60 MB download, refreshed
+# monthly); no addresses are sent anywhere.
+enabled = false
+update_days = 30
+
+[behavior]
+# Ban peers that keep downloading from us while their reported progress does
+# not account for it (catches Xunlei builds that spoof another client's name).
+enabled = true
+slack_ratio = 0.10       # tolerated excess, as a fraction of the torrent size
+slack_pieces = 20        # ...or this many pieces
+min_slack_mib = 16       # ...or this many MiB, whichever is largest
+
+[relaxed]
+# Same as --relaxed. Peers of the clients listed here are watched instead of
+# banned on sight, and banned only if, after grace_minutes, they either cheat on
+# progress (see [behavior]) or keep taking from us while sending back less than
+# min_ratio of it although they hold pieces we need. Offline-download farms,
+# PCDN nodes, subnet swarms etc. are still banned straight away.
+enabled = false
+clients = ["Xunlei"]     # signature names, e.g. add "QQDownload", "Baidu Netdisk"
+grace_minutes = 10
+min_upload_mib = 32      # judge the ratio only once we have sent this much
+min_ratio = 0.05         # ...and ban below this (received / sent)
